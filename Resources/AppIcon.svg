@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34302b"/><stop offset="1" stop-color="#121110"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc48a"/><stop offset="1" stop-color="#e0662f"/></linearGradient>
+    <radialGradient id="c" cx=".5" cy=".05" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="5" y="5" width="90" height="90" rx="21" fill="url(#a)"/>
+  <rect x="5" y="5" width="90" height="90" rx="21" fill="url(#c)"/>
+  <rect x="5.5" y="5.5" width="89" height="89" rx="20.5" fill="none" stroke="#fff" stroke-opacity=".08"/>
+  <g fill="url(#b)">
+    <rect x="21" y="43" width="6" height="14" rx="3"/>
+    <rect x="31" y="35" width="6" height="30" rx="3"/>
+    <rect x="63" y="35" width="6" height="30" rx="3"/>
+    <rect x="73" y="43" width="6" height="14" rx="3"/>
+  </g>
+  <g stroke="#fcfcfb" stroke-width="4.5" stroke-linecap="round" fill="none">
+    <path d="M50 30v40"/>
+    <path d="M41.5 25.5c5 0 8.5 1.8 8.5 4.5 0-2.7 3.5-4.5 8.5-4.5"/>
+    <path d="M41.5 74.5c5 0 8.5-1.8 8.5-4.5 0 2.7 3.5 4.5 8.5 4.5"/>
+  </g>
+</svg>
