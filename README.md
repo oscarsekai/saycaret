@@ -1,3 +1,5 @@
+<p align="center"><img src="Resources/AppIcon.svg" width="128" alt="SayCaret 的圖示"></p>
+
 # SayCaret
 
 Mac 選單列語音輸入 app：按住快捷鍵講話，放開後把文字打進游標所在的任何 app。另有筆記功能，把會議或口述錄成逐字稿。轉錄全部在本機跑，錄音不會上傳。
@@ -5,6 +7,23 @@ Mac 選單列語音輸入 app：按住快捷鍵講話，放開後把文字打進
 語音模型是聯發科的 [Breeze-ASR-25](https://huggingface.co/MediaTek-Research/Breeze-ASR-25)（台灣華語、中英夾雜），轉成 MLX 格式在 Apple Silicon 上跑。
 
 目前沒有打包好的安裝檔，要在自己的 Mac 上從原始碼編譯。
+
+## 畫面
+
+按住快捷鍵講話時，螢幕下方的膠囊顯示正在錄音；放開後文字打進游標所在的地方。
+
+<p align="center"><img src="Resources/Screenshots/capsule.png" width="380" alt="錄音中的膠囊"></p>
+
+主視窗留著每次聽寫的文字，可以搜尋、改正；筆記把會議錄成分說話者的逐字稿，可以摘要和提問。
+
+<table>
+  <tr>
+    <td width="64%"><img src="Resources/Screenshots/dictation.png" alt="主視窗的聽寫頁"></td>
+    <td width="36%"><img src="Resources/Screenshots/note.png" alt="筆記的逐字稿"></td>
+  </tr>
+</table>
+
+畫面裡的內容是示範用的假資料。
 
 ## 需要的環境
 
