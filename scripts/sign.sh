@@ -38,8 +38,9 @@ if [ -z "$HASH" ]; then echo "找不到簽章憑證：$KC" >&2; exit 1; fi
 # codesign 只在搜尋清單裡的鑰匙圈找憑證：暫時加進去，簽完還原
 ORIG=()
 while IFS= read -r line; do ORIG+=("$(echo "$line" | sed -e 's/^ *"//' -e 's/"$//')"); done < <(security list-keychains -d user)
-restore() { security list-keychains -d user -s "${ORIG[@]}"; }
+# 內建的 bash 3.2 在 set -u 下展開空陣列會報錯；搜尋清單可能是空的，所以用 ${ORIG[@]+…} 的寫法
+restore() { security list-keychains -d user -s ${ORIG[@]+"${ORIG[@]}"}; }
 trap restore EXIT
-security list-keychains -d user -s "${ORIG[@]}" "$KC"
+security list-keychains -d user -s ${ORIG[@]+"${ORIG[@]}"} "$KC"
 codesign --force --sign "$HASH" --identifier com.oscarsekai.SayCaret "$APP"
 codesign --verify "$APP"

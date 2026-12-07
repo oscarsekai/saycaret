@@ -29,13 +29,13 @@ problems=()
 os="$(sw_vers -productVersion)"
 os_major="${os%%.*}"; os_rest="${os#*.}"; os_minor="${os_rest%%.*}"
 if [ "$os_major" -lt 14 ] || { [ "$os_major" -eq 14 ] && [ "$os_minor" -lt 2 ]; }; then
-  problems+=("要 macOS 14.2 以上（這台是 $os）")
+  problems+=("要 macOS 14.2 以上（這台是 ${os}）")
 fi
 [ -d /Applications/Xcode.app ] || problems+=("要完整的 Xcode，裝在 /Applications/Xcode.app（從 App Store 裝，裝完開一次同意授權；只有 Command Line Tools 不行）")
 command -v uv >/dev/null || problems+=("要 uv：brew install uv，或 curl -LsSf https://astral.sh/uv/install.sh | sh")
 case "$ASR_NAME" in
   breeze-mlx-q8|breeze-mlx-q6) ;;
-  *) problems+=("worker/asr_model.txt 寫的是 $ASR_NAME，這支腳本只會產生 breeze-mlx-q8、breeze-mlx-q6") ;;
+  *) problems+=("worker/asr_model.txt 寫的是 ${ASR_NAME}，這支腳本只會產生 breeze-mlx-q8、breeze-mlx-q6") ;;
 esac
 if [ ${#problems[@]} -gt 0 ]; then
   printf '環境不符，先處理這些再重跑：\n' >&2
@@ -46,7 +46,7 @@ fi
 if [ "$CHECK_ONLY" -eq 1 ]; then
   echo "環境符合。還沒準備好的："
   [ -x "$SUPPORT/venv/bin/python" ] || echo "  - Python 環境"
-  [ -f "$ASR_DIR/weights.safetensors" ] || echo "  - 語音模型 $ASR_NAME（要下載約 3GB）"
+  [ -f "$ASR_DIR/weights.safetensors" ] || echo "  - 語音模型 ${ASR_NAME}（要下載約 3GB）"
   [ -f "$PUNCT_FILE" ] || echo "  - 標點模型（約 65MB）"
   { [ -f "$SEG_FILE" ] && [ -f "$VOICE_FILE" ]; } || echo "  - 說話者模型（選用，約 35MB）"
   [ -d /Applications/SayCaret.app ] || echo "  - SayCaret.app"
